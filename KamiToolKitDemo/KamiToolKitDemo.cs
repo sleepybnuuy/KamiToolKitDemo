@@ -7,8 +7,6 @@ using KamiToolKit;
 using KamiToolKitDemo.Demos;
 using KamiToolKitDemo.Custom;
 
-using SamplePlugin;
-
 namespace KamiToolKitDemo;
 
 public sealed class KamiToolKitDemo : IDalamudPlugin {
@@ -26,7 +24,12 @@ public sealed class KamiToolKitDemo : IDalamudPlugin {
             Position = new Vector2(1525.0f, 200.0f),
             NativeController = Services.NativeController,
         };
-        Services.AddonTextBoxDemo = new AddonTextBox() {
+        Services.AddonTextBoxDemo = new AddonTextBox(
+            TalkBackground.Basic,
+            TalkCursor.Pin,
+            "Cool Bunny",
+            "I am One Cool Bunny..."
+        ) {
             InternalName =  "AddonTextBox",
             Title = "TalkBox",
             NativeController = Services.NativeController,
@@ -34,13 +37,18 @@ public sealed class KamiToolKitDemo : IDalamudPlugin {
         };
         
         // For this demo, we will open the widget window as soon as the plugin loads
-        OpenWidgetDemo();
+        // OpenWidgetDemo();
 
         // We will also add a chat command to open this window
         Services.CommandManager.AddHandler("/widget", new CommandInfo(OnCommand) {
             HelpMessage = "Open Widget Window",
         });
         Services.CommandManager.AddHandler("/talkbox", new CommandInfo(OnCommand));
+        Services.CommandManager.AddHandler("/modbox", new CommandInfo((command, args) => {
+            Services.AddonTextBoxDemo.Dialog = "cool dudes only";
+            Services.AddonTextBoxDemo.Close();
+            Services.AddonTextBoxDemo.Open();
+        }));
     }
 
     private void OnCommand(string command, string arguments) {
