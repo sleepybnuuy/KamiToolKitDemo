@@ -53,11 +53,11 @@ public class TalkboxAddon : NativeAddon {
 		});
 		AttachNode(talkBg);
 		var cursorClicky = new ImageNode {
-			Size = new Vector2(20.0f, 24.0f),
-			Position = new Vector2(500.0f, 104.0f),
-			WrapMode = WrapMode.Tile,
+			Size = new Vector2(16.0f, 24.0f),
+			Position = new Vector2(400.0f, 80.0f),
+			WrapMode = WrapMode.Stretch,
 			ImageNodeFlags = 0,
-			PartId = 0
+			PartId = 1
 		};
 		cursorClicky.AddPart(new Part {
 			TexturePath = "ui/uld/Talk_Basic_hr1.tex",

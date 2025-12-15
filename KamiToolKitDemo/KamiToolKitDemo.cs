@@ -7,6 +7,8 @@ using KamiToolKit;
 using KamiToolKitDemo.Demos;
 using KamiToolKitDemo.Custom;
 
+using SamplePlugin;
+
 namespace KamiToolKitDemo;
 
 public sealed class KamiToolKitDemo : IDalamudPlugin {
@@ -24,12 +26,11 @@ public sealed class KamiToolKitDemo : IDalamudPlugin {
             Position = new Vector2(1525.0f, 200.0f),
             NativeController = Services.NativeController,
         };
-        Services.TalkboxAddonDemo = new TalkboxAddon {
-            InternalName = "TalkboxAddonDemo",
-            Title = "TalkboxAddonDemo",
-            Size = new Vector2(750.0f, 750.0f),
-            Position = new Vector2(1525.0f, 200.0f),
+        Services.AddonTextBoxDemo = new AddonTextBox() {
+            InternalName =  "AddonTextBox",
+            Title = "TalkBox",
             NativeController = Services.NativeController,
+            Size =  new Vector2(680, 180),
         };
         
         // For this demo, we will open the widget window as soon as the plugin loads
@@ -56,7 +57,7 @@ public sealed class KamiToolKitDemo : IDalamudPlugin {
     public void Dispose() {
         // Disposing our Addon will close it and remove it from the game
         Services.AddonWidgetDemo.Dispose();
-        Services.TalkboxAddonDemo.Dispose();
+        Services.AddonTextBoxDemo.Dispose();
         
         // Disposing native controller will attempt to clean up any nodes or addons that we might have missed
         Services.NativeController.Dispose();
@@ -66,7 +67,7 @@ public sealed class KamiToolKitDemo : IDalamudPlugin {
         => Services.AddonWidgetDemo.Open();
 
     private void OpenTalkboxDemo()
-        => Services.TalkboxAddonDemo.Open();
+        => Services.AddonTextBoxDemo.Open();
 }
 
 // A simple static class for storing any dalamud services that we might want, and for storing any objects that we'll need
@@ -77,5 +78,5 @@ public class Services {
 
 	public static NativeController NativeController { get; set; } = null!;
     public static AddonWidgetDemo AddonWidgetDemo { get; set; } = null!;
-    public static  TalkboxAddon TalkboxAddonDemo { get; set; } = null!;
+    public static AddonTextBox AddonTextBoxDemo { get; set; } = null!;
 }
