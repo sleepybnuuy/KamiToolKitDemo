@@ -57,9 +57,9 @@ public class AddonTextBox : NativeAddon {
         WindowNode.Alpha = 0f;
         WindowNode.ShowHeader = false;
 		WindowNode.HeaderCollisionNode.Size = new Vector2(544.0f, 144.0f);
-		WindowNode.CollisionNode.Size = new Vector2(544.0f, 144.0f);
+		WindowNode.CollisionNode.Size = new Vector2(544.0f, 144.0f); // makes draggable across entire content region
 		WindowNode.Scale = new Vector2(1.25f);
-		WindowNode.ShowCloseButton = false;
+		WindowNode.ShowCloseButton = false; // so user doesnt accidentally click an invis. close button
 		WindowOptions.RespectCloseAll = false; // TODO: subvert ESC closing the talkbox window
 
 		// TODO: make static? how do we update on the fly with new info from imgui
